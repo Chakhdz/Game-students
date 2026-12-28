@@ -1,4 +1,4 @@
-/* Colores de la FAYD: el magenta de su logo (#F91A95), llevado a vino para que se lea bien y no canse en clase. */
+/* Colores base. Los cambia js/tema.js según TEMA.fondo y TEMA.acento. */
 :root{--f:#3D0B2C;--c:#270619;--p:#6B2350;--q:#4F163A;--m:#520F3B;--h:#FF7AC3;--x:#F7EBD3;--t:#2A0A20}
 
 @font-face{font-family:Px;src:url(../img/jersey.woff2);font-weight:100 900;size-adjust:125%}
