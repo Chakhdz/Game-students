@@ -209,7 +209,7 @@ function misClases(){deja();clearTimeout(tEsp);nEsp=0;const L=misC();if(!L.lengt
 $('uni').onclick=otraClase;app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{TOK=L[b.dataset.k].t;poner(MIO,TOK);verAlumno()});scrollTo(0,0)}
 const faltanHoy=()=>N.filter(x=>!D[x].hoy);
 function salon(sel,aco){deja();if(!G())return editaLista(true);app.className=N.length?aco?'sal aco':'sal':'sal vac';if(prof&&!N.length){let k=0;tVac=setInterval(()=>{if(++k>40)return clearInterval(tVac);if(!document.hidden)buzon(true)},15e3)}
-app.innerHTML=`${prof&&altas().length&&!proy?montoncito():''}<div class="h cab"><canvas class="logo" width="17" height="13" aria-hidden="true"></canvas>${titulo()}${prof?`<button id="proy" aria-pressed="${proy}" class="${proy?'y':''}">Modo clase</button>`:''}</div>
+app.innerHTML=`${prof&&altas().length&&!proy?montoncito():''}<div class="h cab"><canvas class="logo" width="26" height="20" aria-hidden="true"></canvas>${titulo()}${prof?`<button id="proy" aria-pressed="${proy}" class="${proy?'y':''}">Modo clase</button>`:''}</div>
 <button class="piz" id="piz" ${prof?'':'disabled'}>${tablero()}</button>
 <div class="rac"><div class="h"><span id="rt"></span><span id="n"></span></div><div class="b"><i id="ba"></i></div></div>
 <canvas id="c" role="img" aria-label="Salón con ${N.length} alumnos"></canvas>${prof?`<div class="ley" ${proy?'hidden':''}><span><i style="background:#E1FF7C"></i>Ya participó</span><span><i style="background:#4AD1B0"></i>Rotar la palabra</span><span><i class="pt">...</i>Semana en silencio</span></div>`:''}<div id="pie" aria-live="polite"></div>
@@ -303,7 +303,7 @@ function sinLink(t){deja();app.innerHTML=`<div class="ent"><h1>Salón</h1><p>${e
 
 /* ---------- entrada ---------- */
 let HAY=false,CLA=false;
-function entrada(hay=HAY){deja();HAY=hay;app.innerHTML=`<div class="ent"><canvas class="logo" width="17" height="13" role="img" aria-label="Facultad de Arquitectura y Diseño"></canvas><h1>Salón</h1><button class="y" id="alu">Soy alumno</button><button id="emp">Soy profesor</button><a href="/juego.html">Solo sortear</a></div>`;Salon.logo(app.querySelector('.logo'));app.querySelector('a').onclick=()=>{try{sessionStorage.removeItem('desde-clase')}catch(e){}};$('alu').onclick=misClases;$('emp').onclick=()=>clave(HAY?'entrar':'crear')}
+function entrada(hay=HAY){deja();HAY=hay;app.innerHTML=`<div class="ent"><canvas class="logo" width="26" height="20" role="img" aria-label="${esc(TEMA.escuela)}"></canvas><h1>Salón</h1><button class="y" id="alu">Soy alumno</button><button id="emp">Soy profesor</button><a href="/juego.html">Solo sortear</a></div>`;Salon.logo(app.querySelector('.logo'));app.querySelector('a').onclick=()=>{try{sessionStorage.removeItem('desde-clase')}catch(e){}};$('alu').onclick=misClases;$('emp').onclick=()=>clave(HAY?'entrar':'crear')}
 // Cuatro números: al escribir el último entra solo. Queda abierto en este dispositivo.
 function clave(modo){deja();if($('des'))$('des').hidden=true;const en=modo==='entrar',nu=modo==='nueva',pri=modo==='primera';
 if(en&&!CLA&&HAY){app.innerHTML=`<button class="v" id="vol" style="align-self:flex-start">&lt; Atrás</button><h1>Profesor</h1><div class="car"><span>Aún no hay clave. Créala desde el celular donde ya entras: Alumnos, Clave de profesor.</span></div>`;$('vol').onclick=()=>entrada();return}

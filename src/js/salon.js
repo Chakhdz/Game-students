@@ -81,13 +81,12 @@ const muebles = () => { if (MUEBLES) return MUEBLES; MUEBLES = {
 }; Object.entries(MUEBLES).forEach(([k, c]) => k === 'mac' ? apaga(c, .92, .06) : apaga(c, .68)); return MUEBLES; };
 
 /* ---------- cuarto ---------- */
-// Pictograma de la FAYD en 15x11 píxeles (versión del profesor). # blanco, o interior, r borde magenta
-const LOGO = (() => { const F = ['......###......', '.....##oo#.....', '.....##oo##....', '....####oo#....', '....#oo##oo#...', '...###oo#oo#...', '..##o##o##o##..', '..##oo#oo####..', '.####o##o#o###.', '.####oo###o###.', '#######o###o###'], M = Array.from({ length: 13 }, (_, y) => Array.from({ length: 17 }, (_, x) => (F[y - 1] || '')[x - 1] || '.'));
-  return M.map((f, y) => f.map((q, x) => q !== '.' ? q : [-1, 0, 1].some(a => [-1, 0, 1].some(b => '#o'.includes((M[y + a] || [])[x + b] || '-'))) ? 'r' : '.')); })();
-const TINTA = { '#': '#FFFFFF', o: '#F91A95', r: '#F91A95' };
-function logo(cv) { const g = cv.getContext('2d'); cv.width = 17; cv.height = 13; LOGO.forEach((f, y) => f.forEach((q, x) => { if (q !== '.') { g.fillStyle = TINTA[q]; g.fillRect(x, y, 1, 1); } })); }
-// Magenta de la FAYD en tapete, zócalo y muros
-const FAYD = { tapete: '#F91A95', zi: '#B80F6C', zd: '#DB1481', li: '#8E0A52', ld: '#AF0F66', mi: '#B9B4B4', md: '#D2CDCD', ti: '#A8A3A3', td: '#C1BCBC', ji: '#938E8F', jd: '#ABA6A7' };
+// Logo desde TEMA.logo. r = borde (color de acento)
+const LOGO = (() => { const F = TEMA.logo, H = F.length + 2, W = F[0].length + 2, M = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (F[y - 1] || '')[x - 1] || '.')); return M.map((f, y) => f.map((q, x) => q !== '.' ? '#' : [-1, 0, 1].some(a => [-1, 0, 1].some(b => (M[y + a] || [])[x + b] === '#')) ? 'r' : '.')); })();
+const TINTA = { '#': '#FFFFFF', r: TEMA.acento };
+function logo(cv) { const g = cv.getContext('2d'); cv.width = LOGO[0].length; cv.height = LOGO.length; LOGO.forEach((f, y) => f.forEach((q, x) => { if (q !== '.') { g.fillStyle = TINTA[q]; g.fillRect(x, y, 1, 1); } })); }
+// Colores de muros y tapete, derivados de TEMA.muro
+const FAYD = { tapete: TEMA_TONO(TEMA.muro, .2), zi: TEMA_TONO(TEMA.muro, -.1), zd: TEMA_TONO(TEMA.muro, .08), li: TEMA_TONO(TEMA.muro, -.3), ld: TEMA_TONO(TEMA.muro, -.12), mi: '#B9B4B4', md: '#D2CDCD', ti: '#A8A3A3', td: '#C1BCBC', ji: '#938E8F', jd: '#ABA6A7' };
 function cuarto(S) {
   const Q = Object.assign({}, FAYD, self.SUAVE);
   const { X, Y, I } = S, r = azar(4), [c, g] = lienzo(S.w, S.h), P = (f, p, o) => poli(g, f, p.map(q => I(...q)), o), L = (f, a, b, w) => linea(g, f, I(...a), I(...b), w), al = a => a[r() * a.length | 0];
@@ -357,7 +356,7 @@ function montar(cv, o, elegido) {
     const zk = foco ? (quieto.matches ? 1 : Math.min(1, (t - foco.t0) / 700)) * (foco.fin ? Math.max(0, 1 - (t - foco.fin) / 550) : 1) : 0, ze = zk * zk * (3 - 2 * zk), z = 3 + 2 * ze, [zx, zy] = foco ? I(foco.x, foco.y) : [0, 0], lim = (v, m) => Math.round(Math.min(0, Math.max(m * (3 - z), v)));
     g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.clearRect(0, 0, cv.width, cv.height); g.setTransform(z, 0, 0, z, lim(cv.width / 2 - zx * z, S.w), Math.round((cv.height * .56 - (zy - 14) * z) * ze)); let dibujaA = null; g.drawImage(fondo, 0, 0); ventanas(g, S, quieto.matches ? 0 : t); if (arr) bancas(); g.textAlign = 'center'; const L = [], Q = [], q = quieto.matches;
     deco.forEach(([k, x, y, p]) => L.push([x + y + p, () => { const [a, b] = I(x, y); g.drawImage(mob[k], a - 80, b - 80); }]));
-    { const x = X - 1.12, y = 1.02; L.push([x + y, () => { const [a, b] = I(x, y), [c, w] = profe()[!q && t % 4300 < 140 ? 1 : 0], v = q ? 0 : (t / 700 | 0) % 2, u = 4 / 3, pon = (h, m, n) => g.drawImage(h, a - 16 + m, b - 43 + v + n, 32, 136 / 3); g.fillStyle = 'rgba(30,15,15,.35)'; g.fillRect(a - 11, b, 22, 5); [[u, 0], [-u, 0], [0, u], [0, -u]].forEach(([m, n]) => pon(w, m, n)); pon(c, 0, 0); }]); }
+    if (TEMA.profesor) { const x = X - 1.12, y = 1.02; L.push([x + y, () => { const [a, b] = I(x, y), [c, w] = profe()[!q && t % 4300 < 140 ? 1 : 0], v = q ? 0 : (t / 700 | 0) % 2, u = 4 / 3, pon = (h, m, n) => g.drawImage(h, a - 16 + m, b - 43 + v + n, 32, 136 / 3); g.fillStyle = 'rgba(30,15,15,.35)'; g.fillRect(a - 11, b, 22, 5); [[u, 0], [-u, 0], [0, u], [0, -u]].forEach(([m, n]) => pon(w, m, n)); pon(c, 0, 0); }]); }
     E.forEach(e => { const i = e.i, c = o.veces(N[i]), turno = i === sel && modo === 'turno';
       const enf = foco && i === foco.i, est = foco ? 0 : o.estrellas(N[i]);
       if (!enf && o.fuego(N[i])) L.push([e.x + e.y - .01, () => { const [a, b] = I(e.x, e.y), n = q ? 0 : (t / 110 + i) | 0, y0 = b - (e.anda || turno ? 0 : 6); g.globalAlpha = .3; g.fillStyle = '#FFD75E'; g.fillRect(a - 19, y0 - 40, 38, 40); g.fillRect(a - 15, y0 - 45, 30, 48); g.globalAlpha = 1;
