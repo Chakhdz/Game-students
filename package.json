@@ -1,0 +1,1 @@
+{"name":"sorteo-alumnos","private":true,"version":"3.0.0","engines":{"node":"24.x"},"dependencies":{"@vercel/blob":"3.0.1","@fontsource/jersey-10":"5.3.1"}}

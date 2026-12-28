@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorteo de alumnos</title>
+<meta name="theme-color" content="#16205C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='4' width='84' height='92' rx='6' fill='%23F7EBD3' stroke='%231B1512' stroke-width='8'/%3E%3Ccircle cx='50' cy='46' r='24' fill='%23E5006E'/%3E%3Crect x='20' y='76' width='60' height='10' fill='%231B1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="picado" aria-hidden="true"></div>
+  <a href="#juego" class="brand" aria-label="Inicio"><span class="brand-k">Feria del salón</span><span class="brand-t">Sorteo de alumnos</span></a>
+  <div class="ctrls">
+    <button id="btn-sonido" class="icon" aria-pressed="true" title="Sonido">🔊</button>
+    <button id="btn-pantalla" class="icon" title="Pantalla completa" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+  </div>
+</header>
+
+<main>
+<nav id="pasos" aria-label="Pasos">
+  <a class="paso" data-step="1" href="#juego"><i>1</i><span>Elige el juego</span></a>
+  <a class="paso" data-step="2" href="#lista"><i>2</i><span>Ingresa la lista</span></a>
+  <a class="paso" data-step="3" href="#jugar"><i>3</i><span>Jugar</span></a>
+  <span class="paso" data-step="4"><i>4</i><span>¿Siguiente?</span></span>
+</nav>
+<section id="v-juego" class="view">
+  <p class="kicker">Paso 1 · Pasen, pasen</p>
+  <h1 class="hero">Elige el juego <small id="menu-info"></small></h1>
+  <div class="cards">
+    <a class="card c1" href="#lista" data-game="ruleta"><i class="num">Nº 1</i><span class="emo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="46" fill="#F7EBD3" stroke="#1B1512" stroke-width="6"/><path d="M60 62V16A46 46 0 0 1 99.8 39Z" fill="#E5006E"/><path d="M60 62 99.8 85A46 46 0 0 1 60 108Z" fill="#FFA41B"/><path d="M60 62 20.2 85A46 46 0 0 1 20.2 39Z" fill="#0E8A5F"/><path d="M60 62V16" stroke="#1B1512" stroke-width="4"/><circle cx="60" cy="62" r="9" fill="#1B1512"/><path d="M50 4h20L60 22Z" fill="#1B1512"/></svg></span><b>La Ruleta</b><span>Gira la rueda de la suerte</span></a>
+    <a class="card c2" href="#lista" data-game="garra"><i class="num">Nº 2</i><span class="emo"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 12h100" stroke="#1B1512" stroke-width="6"/><path d="M60 12v34" stroke="#1B1512" stroke-width="5"/><rect x="44" y="44" width="32" height="16" rx="3" fill="#E5006E" stroke="#1B1512" stroke-width="4"/><path d="M48 60 34 80l12 14M72 60l14 20-12 14" fill="none" stroke="#1B1512" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="96" r="16" fill="#FFA41B" stroke="#1B1512" stroke-width="4"/><circle cx="48" cy="82" r="6" fill="#FFA41B" stroke="#1B1512" stroke-width="4"/><circle cx="72" cy="82" r="6" fill="#FFA41B" stroke="#1B1512" stroke-width="4"/></svg></span><b>La Garra</b><span>Atrapa un peluche</span></a>
+    <a class="card c3" href="#lista" data-game="tombola"><i class="num">Nº 3</i><span class="emo"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 104 52 70M90 104 68 70" stroke="#1B1512" stroke-width="7"/><rect x="18" y="100" width="84" height="10" fill="#1B1512"/><circle cx="56" cy="52" r="38" fill="#F7EBD3" stroke="#B8862B" stroke-width="8"/><circle cx="56" cy="52" r="38" fill="none" stroke="#1B1512" stroke-width="2"/><circle cx="44" cy="62" r="9" fill="#E5006E"/><circle cx="64" cy="66" r="9" fill="#0E8A5F"/><circle cx="56" cy="44" r="9" fill="#2D3FA8"/><path d="M94 52h14v-16" stroke="#1B1512" stroke-width="6" fill="none"/><circle cx="108" cy="32" r="7" fill="#E5006E" stroke="#1B1512" stroke-width="3"/></svg></span><b>La Tómbola</b><span>Saca una pelotita</span></a>
+    <a class="card c4" href="#lista" data-game="botella"><i class="num">Nº 4</i><span class="emo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="#C9A55A" stroke="#1B1512" stroke-width="5"/><circle cx="60" cy="60" r="34" fill="#22307E" stroke="#1B1512" stroke-width="4"/><g transform="rotate(-35 60 60)"><path d="M22 50h40q12 0 18 6h18v8H80q-6 6-18 6H22q-4-10 0-20Z" fill="#0E8A5F" stroke="#1B1512" stroke-width="4" stroke-linejoin="round"/><rect x="96" y="54" width="8" height="12" fill="#D7262E" stroke="#1B1512" stroke-width="3"/><path d="M28 54h30" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></g></svg></span><b>La Botella</b><span>¿A quién apunta?</span></a>
+    <a class="card c5" href="#lista" data-game="plinko"><i class="num">Nº 5</i><span class="emo"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="8" width="96" height="104" rx="6" fill="#22307E" stroke="#1B1512" stroke-width="5"/><g fill="#F2D27A"><circle cx="34" cy="34" r="4"/><circle cx="60" cy="34" r="4"/><circle cx="86" cy="34" r="4"/><circle cx="47" cy="52" r="4"/><circle cx="73" cy="52" r="4"/><circle cx="34" cy="70" r="4"/><circle cx="60" cy="70" r="4"/><circle cx="86" cy="70" r="4"/></g><path d="M16 86h88v22H16Z" fill="#FFA41B"/><path d="M38 86v22M60 86v22M82 86v22" stroke="#1B1512" stroke-width="4"/><circle cx="66" cy="20" r="8" fill="#E5006E" stroke="#1B1512" stroke-width="3"/></svg></span><b>El Plinko</b><span>Deja caer la ficha</span></a>
+  </div>
+</section>
+
+<section id="v-lista" class="view">
+  <h2 class="sec">Ingresa la lista <small>Paso 2 · ¿qué vamos a sortear?</small></h2>
+  <div class="modos" role="tablist" aria-label="Tipo de lista">
+    <button class="modo" role="tab" id="tab-libre" data-mode="libre" aria-controls="p-libre"><i>A</i><b>Lista libre de elementos</b><span>Temas, preguntas, premios, números…</span></button>
+    <button class="modo" role="tab" id="tab-alumnos" data-mode="alumnos" aria-controls="p-alumnos"><i>B</i><b>Alumnos y equipos</b><span>Elige alumno o forma equipos</span></button>
+  </div>
+  <div id="p-libre" class="panel" role="tabpanel" aria-labelledby="tab-libre"><div class="editor" id="ed-libre"></div></div>
+  <div id="p-alumnos" class="panel" role="tabpanel" aria-labelledby="tab-alumnos">
+    <h3 class="sub"><i>1</i> Lista de alumnos</h3>
+    <div class="editor" id="ed-alumnos"></div>
+    <h3 class="sub"><i>2</i> Formar equipos <small>(opcional)</small></h3>
+    <div class="ed-col equipos-cfg">
+      <div class="row">
+        <label class="chk"><input type="radio" name="por" value="n" checked> <span>Número de equipos</span></label>
+        <label class="chk"><input type="radio" name="por" value="size"> <span>Alumnos por equipo</span></label>
+        <label class="num-in"><span class="sr">Cantidad</span><input type="number" id="eq-num" min="1" max="50" value="4" aria-label="Cantidad"></label>
+      </div>
+      <div class="row">
+        <button id="btn-equipos" class="btn go big">Formar equipos</button>
+        <button id="btn-reequipos" class="btn alt big">🔀 Revolver equipos</button>
+        <button id="btn-sinequipos" class="btn alt big">Quitar equipos</button>
+      </div>
+      <p class="lbl" id="eq-info"></p>
+    </div>
+    <div id="equipos" class="equipos"></div>
+    <h3 class="sub"><i>3</i> Ingresa la lista a elegir <small>¿qué va al juego?</small></h3>
+    <div class="destinos" role="radiogroup" aria-label="Qué va al juego">
+      <label class="destino"><input type="radio" name="dest" value="alumnos"><b>Los alumnos</b><span>Sale un alumno</span></label>
+      <label class="destino"><input type="radio" name="dest" value="equipos"><b>Los equipos</b><span>Sale un equipo</span></label>
+      <label class="destino"><input type="radio" name="dest" value="lista"><b>Otra lista para los equipos</b><span>Cada elemento se asigna al equipo en turno</span>
+        <select id="dest-lista" aria-label="Lista para asignar a los equipos"></select></label>
+    </div>
+  </div>
+  <p class="center jugar-wrap"><span id="resumen" class="lbl"></span><button id="btn-ajugar" class="btn huge go">¡A jugar!</button></p>
+</section>
+
+<section id="v-ruleta" class="view game">
+  <div class="stage"><canvas id="cv-ruleta" width="1000" height="1000" aria-label="Ruleta"></canvas></div>
+  <aside class="side">
+    <p class="puesto">Puesto Nº 1</p><h2>La Ruleta</h2>
+    <button id="btn-girar" class="btn huge go">¡Girar!</button>
+    <p class="hint">También: tecla <kbd>Espacio</kbd> o arrastra la rueda.</p>
+    <div class="ya"><p class="ya-t">Ya jugados <span class="ya-n"></span></p><ol class="ya-list"></ol>
+      <div class="vacio-box" hidden><b>¡Ya jugaron todos!</b><button class="btn go big js-reiniciar">Reiniciar</button></div></div>
+  </aside>
+</section>
+
+<section id="v-garra" class="view game">
+  <div class="stage"><canvas id="cv-garra" width="1200" height="900" aria-label="Máquina de garra"></canvas></div>
+  <aside class="side">
+    <p class="puesto">Puesto Nº 2</p><h2>La Garra</h2>
+    <button id="btn-garra" class="btn huge go">¡Jugar!</button>
+    <div class="row arrows">
+      <button id="g-izq" class="btn big" aria-label="Izquierda">◀</button>
+      <button id="g-soltar" class="btn big danger">▼ Soltar</button>
+      <button id="g-der" class="btn big" aria-label="Derecha">▶</button>
+    </div>
+    <p class="hint">Mueve la garra con las flechas (◀ ▶) durante 5 segundos.</p>
+    <div class="ya"><p class="ya-t">Ya jugados <span class="ya-n"></span></p><ol class="ya-list"></ol>
+      <div class="vacio-box" hidden><b>¡Ya jugaron todos!</b><button class="btn go big js-reiniciar">Reiniciar</button></div></div>
+  </aside>
+</section>
+
+<section id="v-tombola" class="view game">
+  <div class="stage"><canvas id="cv-tombola" width="1200" height="900" aria-label="Tómbola"></canvas></div>
+  <aside class="side">
+    <p class="puesto">Puesto Nº 3</p><h2>La Tómbola</h2>
+    <button id="btn-tombola" class="btn huge go">¡Girar!</button>
+    <p class="hint">Toca la manivela o presiona <kbd>Espacio</kbd>.</p>
+    <div class="ya"><p class="ya-t">Ya jugados <span class="ya-n"></span></p><ol class="ya-list"></ol>
+      <div class="vacio-box" hidden><b>¡Ya jugaron todos!</b><button class="btn go big js-reiniciar">Reiniciar</button></div></div>
+  </aside>
+</section>
+<section id="v-botella" class="view game">
+  <div class="stage"><canvas id="cv-botella" width="1000" height="1000" aria-label="La Botella"></canvas></div>
+  <aside class="side">
+    <p class="puesto">Puesto Nº 4</p><h2>La Botella</h2>
+    <button id="btn-botella" class="btn huge go">¡Girar!</button>
+    <p class="hint">Toca la botella o presiona <kbd>Espacio</kbd>.</p><p class="hint" id="bo-note"></p>
+    <div class="ya"><p class="ya-t">Ya jugados <span class="ya-n"></span></p><ol class="ya-list"></ol>
+      <div class="vacio-box" hidden><b>¡Ya jugaron todos!</b><button class="btn go big js-reiniciar">Reiniciar</button></div></div>
+  </aside>
+</section>
+
+<section id="v-plinko" class="view game">
+  <div class="stage"><canvas id="cv-plinko" width="1000" height="1000" aria-label="Plinko"></canvas></div>
+  <aside class="side">
+    <p class="puesto">Puesto Nº 5</p><h2>El Plinko</h2>
+    <button id="btn-plinko" class="btn huge go">¡Soltar!</button>
+    <p class="hint">Toca el tablero o presiona <kbd>Espacio</kbd>.</p><p class="hint" id="pl-note"></p>
+    <div class="ya"><p class="ya-t">Ya jugados <span class="ya-n"></span></p><ol class="ya-list"></ol>
+      <div class="vacio-box" hidden><b>¡Ya jugaron todos!</b><button class="btn go big js-reiniciar">Reiniciar</button></div></div>
+  </aside>
+</section>
+</main>
+
+<footer id="hist-bar">
+  <span id="pool-info"></span><span id="pool-label"></span>
+  <button id="btn-deshacer" class="btn alt">↶ Deshacer</button>
+  <button id="btn-reiniciar" class="btn alt js-reiniciar">Reiniciar</button>
+</footer>
+
+<div id="reveal" hidden role="dialog" aria-modal="true" aria-labelledby="rv-name">
+  <canvas id="confetti"></canvas>
+  <div class="rv-box">
+    <p class="rv-sub" id="rv-sub">¡Le toca a…!</p>
+    <p class="rv-extra" id="rv-extra"></p>
+    <p class="rv-name" id="rv-name"></p>
+    <p class="rv-team" id="rv-team"></p>
+    <div class="sig">
+      <p class="sig-t" id="sig-t">¿Siguiente?</p>
+      <div class="row center">
+        <button id="rv-otra" class="btn big go">Siguiente turno</button>
+        <button id="rv-juego" class="btn big alt">Cambiar de juego</button>
+        <button id="rv-lista" class="btn big alt">Nueva lista</button>
+        <button id="rv-reiniciar" class="btn big alt js-reiniciar">Reiniciar</button>
+        <button id="rv-deshacer" class="btn big alt">↶ Deshacer</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+<script src="js/ruleta.js"></script>
+<script src="js/garra.js"></script>
+<script src="js/tombola.js"></script>
+<script src="js/botella.js"></script>
+<script src="js/plinko.js"></script>
+<script>App.start();
+if (document.fonts) Promise.all(['20px Ultra', '900 20px "Barlow Condensed"', '800 20px "Barlow Condensed"'].map(f => document.fonts.load(f))).then(() => { const g = App.games[App.route]; if (['ruleta', 'botella', 'plinko'].includes(App.route) && g && g.reset) g.reset(); }).catch(() => {});</script>
+</body>
+</html>
