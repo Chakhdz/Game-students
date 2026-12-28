@@ -303,7 +303,7 @@ function sinLink(t){deja();app.innerHTML=`<div class="ent"><h1>${esc(TEMA.nombre
 
 /* ---------- entrada ---------- */
 let HAY=false,CLA=false;
-function entrada(hay=HAY){deja();HAY=hay;app.innerHTML=`<div class="ent"><canvas class="logo" width="26" height="20" role="img" aria-label="${esc(TEMA.escuela)}"></canvas><h1>${esc(TEMA.nombre)}</h1><button class="y" id="alu">Soy alumno</button><button id="emp">Soy profesor</button></div>`;Salon.logo(app.querySelector('.logo'));app.querySelector('a').onclick=()=>{try{sessionStorage.removeItem('desde-clase')}catch(e){}};$('alu').onclick=misClases;$('emp').onclick=()=>clave(HAY?'entrar':'crear')}
+function entrada(hay=HAY){deja();HAY=hay;app.innerHTML=`<div class="ent"><canvas class="logo" width="26" height="20" role="img" aria-label="${esc(TEMA.escuela)}"></canvas><h1>${esc(TEMA.nombre)}</h1><button class="y" id="alu">Soy alumno</button><button id="emp">Soy profesor</button></div>`;Salon.logo(app.querySelector('.logo'));$('alu').onclick=misClases;$('emp').onclick=()=>clave(HAY?'entrar':'crear')}
 // Cuatro números: al escribir el último entra solo. Queda abierto en este dispositivo.
 function clave(modo){deja();if($('des'))$('des').hidden=true;const en=modo==='entrar',nu=modo==='nueva',pri=modo==='primera';
 if(en&&!CLA&&HAY){app.innerHTML=`<button class="v" id="vol" style="align-self:flex-start">&lt; Atrás</button><h1>Profesor</h1><div class="car"><span>Aún no hay clave. Créala desde el celular donde ya entras: Alumnos, Clave de profesor.</span></div>`;$('vol').onclick=()=>entrada();return}
